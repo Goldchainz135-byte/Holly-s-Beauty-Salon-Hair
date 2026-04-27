@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holly's Beauty Salon Hair and Spa — Troy, MI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --rose:#c97d7d;--rose-light:#f5e8e8;--rose-dark:#8c4f4f;
+    --cream:#fdf8f3;--dark:#2b1f1f;--muted:#7a6464;
+    --border:#e8d8d8;
+  }
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);line-height:1.6}
+
+  nav{background:#fff;border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:100}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--dark);letter-spacing:0.02em}
+  .nav-logo span{color:var(--rose)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{text-decoration:none;font-size:0.875rem;color:var(--muted);letter-spacing:0.05em;text-transform:uppercase;font-weight:500;transition:color 0.2s}
+  .nav-links a:hover{color:var(--rose)}
+  .nav-cta{background:var(--rose);color:#fff;padding:0.5rem 1.25rem;border-radius:24px;font-size:0.875rem;font-weight:500;text-decoration:none;transition:background 0.2s}
+  .nav-cta:hover{background:var(--rose-dark)}
+
+  .hero{min-height:88vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;padding:4rem 4rem 4rem 5rem;background:linear-gradient(135deg,var(--cream) 60%,var(--rose-light) 100%)}
+  .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--rose-light);border:1px solid var(--border);border-radius:24px;padding:0.35rem 1rem;font-size:0.8rem;color:var(--rose-dark);font-weight:500;margin-bottom:1.5rem}
+  .hero-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--rose);display:inline-block}
+  .hero h1{font-family:'Playfair Display',serif;font-size:3.5rem;line-height:1.15;margin-bottom:1.25rem;color:var(--dark)}
+  .hero h1 em{font-style:italic;color:var(--rose)}
+  .hero p{font-size:1.05rem;color:var(--muted);margin-bottom:2rem;font-weight:300;max-width:420px}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+  .btn-primary{background:var(--rose);color:#fff;padding:0.75rem 2rem;border-radius:28px;font-size:0.95rem;font-weight:500;text-decoration:none;transition:background 0.2s;display:inline-block}
+  .btn-primary:hover{background:var(--rose-dark)}
+  .btn-secondary{color:var(--dark);font-size:0.95rem;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem}
+  .btn-secondary:hover{color:var(--rose)}
+  .hero-visual{display:flex;flex-direction:column;gap:1rem;align-items:flex-end}
+  .hero-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:1.5rem;width:100%;max-width:320px}
+  .rating-big{display:flex;align-items:baseline;gap:0.5rem;margin-bottom:0.25rem}
+  .rating-big .num{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--dark)}
+  .stars{color:var(--rose);font-size:1.1rem;letter-spacing:2px}
+  .rating-label{font-size:0.8rem;color:var(--muted);margin-bottom:1rem}
+  .review-snippet{font-size:0.875rem;color:var(--muted);font-style:italic;border-left:3px solid var(--rose-light);padding-left:0.75rem}
+  .review-author{font-size:0.75rem;color:var(--rose);margin-top:0.5rem;font-weight:500}
+  .info-pill{background:#fff;border:1px solid var(--border);border-radius:14px;padding:0.75rem 1.25rem;font-size:0.85rem;color:var(--muted);display:flex;align-items:center;gap:0.5rem}
+  .info-pill strong{color:var(--dark)}
+  .dot-open{width:8px;height:8px;border-radius:50%;background:#4caf50;flex-shrink:0}
+
+  .services{padding:5rem 4rem;background:#fff}
+  .section-label{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--rose);font-weight:500;margin-bottom:0.5rem}
+  .section-title{font-family:'Playfair Display',serif;font-size:2.25rem;margin-bottom:0.75rem;color:var(--dark)}
+  .section-sub{color:var(--muted);font-size:1rem;margin-bottom:3rem;max-width:500px}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+  .service-card{border:1px solid var(--border);border-radius:16px;padding:1.75rem 1.5rem;transition:box-shadow 0.2s,border-color 0.2s}
+  .service-card:hover{border-color:var(--rose);box-shadow:0 4px 20px rgba(201,125,125,0.15)}
+  .service-icon{font-size:1.75rem;margin-bottom:1rem}
+  .service-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:0.5rem;color:var(--dark)}
+  .service-card p{font-size:0.875rem;color:var(--muted);line-height:1.6}
+
+  .reviews{padding:5rem 4rem;background:var(--cream)}
+  .reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:3rem}
+  .review-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.5rem}
+  .review-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem}
+  .avatar{width:40px;height:40px;border-radius:50%;background:var(--rose-light);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1rem;color:var(--rose-dark);font-weight:600;flex-shrink:0}
+  .reviewer-name{font-size:0.9rem;font-weight:500;color:var(--dark)}
+  .review-stars{color:var(--rose);font-size:0.85rem}
+  .review-text{font-size:0.875rem;color:var(--muted);line-height:1.65;font-style:italic}
+  .highlight-review{grid-column:1 / -1;background:var(--rose-light);border-color:var(--border)}
+
+  .about{padding:5rem 4rem;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+  .stat-box{border:1px solid var(--border);border-radius:14px;padding:1.25rem}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--rose);display:block}
+  .stat-label{font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+  .about-text p{color:var(--muted);font-size:1rem;line-height:1.8;margin-bottom:1rem;font-weight:300}
+
+  footer{background:var(--dark);color:#c4a8a8;padding:3rem 4rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3rem}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff;margin-bottom:0.5rem}
+  .footer-tagline{font-size:0.85rem;opacity:0.6;margin-bottom:1.25rem}
+  .footer-contact a{display:block;color:#c4a8a8;text-decoration:none;font-size:0.875rem;margin-bottom:0.4rem;transition:color 0.2s}
+  .footer-contact a:hover{color:#fff}
+  footer h4{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:#fff;opacity:0.6;margin-bottom:1rem}
+  .footer-hours p{font-size:0.875rem;margin-bottom:0.35rem}
+  .footer-bottom{background:#1f1515;padding:1rem 4rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:#6b5555}
+
+  @media(max-width:768px){
+    .hero{grid-template-columns:1fr;padding:2rem;min-height:auto;gap:2rem}
+    .hero h1{font-size:2.25rem}
+    .hero-visual{align-items:stretch}
+    .hero-card{max-width:100%}
+    .services{padding:3rem 1.5rem}
+    .reviews{padding:3rem 1.5rem}
+    .about{grid-template-columns:1fr;padding:3rem 1.5rem;gap:2rem}
+    footer{grid-template-columns:1fr;padding:2rem 1.5rem;gap:2rem}
+    .footer-bottom{padding:1rem 1.5rem;flex-direction:column;gap:0.5rem;text-align:center}
+    nav{padding:0 1rem}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Holly's<span>✦</span> Beauty</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="tel:2482509181" class="nav-cta">Book Now</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-badge">Troy, Michigan's Favorite Salon</div>
+    <h1>Where Every Visit Feels Like <em>Coming Home</em></h1>
+    <p>Specializing in highlights, color, haircuts, eyebrow threading & waxing. A warm, welcoming space where clients become family.</p>
+    <div class="hero-actions">
+      <a href="tel:2482509181" class="btn-primary">Call to Book — (248) 250-9181</a>
+      <a href="#reviews" class="btn-secondary">Read reviews →</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="rating-big">
+        <span class="num">4.2</span>
+        <div>
+          <div class="stars">★★★★☆</div>
+          <div class="rating-label">165 Google Reviews</div>
+        </div>
+      </div>
+      <div class="review-snippet">"Holly is the best hairstylist in Michigan!!!! & you can't beat her prices!!"</div>
+      <div class="review-author">— Google Reviewer</div>
+    </div>
+    <div class="info-pill">
+      <span class="dot-open"></span>
+      <span>Open today · Closes <strong>7 PM</strong></span>
+    </div>
+    <div class="info-pill">
+      📍 <span>42897 Dequindre Rd, Troy, MI 48085</span>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title">Services We Love Doing</h2>
+  <p class="section-sub">From quick brow touch-ups to full color transformations — we've got you covered.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">✂️</div>
+      <h3>Haircuts & Styling</h3>
+      <p>Precision cuts and stunning styles tailored to your face shape and lifestyle.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <h3>Color & Highlights</h3>
+      <p>Balayage, full color, highlights and more. Specialized in bringing your color vision to life.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌿</div>
+      <h3>Eyebrow Threading</h3>
+      <p>Perfectly shaped brows, every time. Holly's threading clients keep coming back for over a decade.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💆</div>
+      <h3>Waxing & Treatments</h3>
+      <p>Smooth, clean waxing services alongside nourishing hair and scalp treatments.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💍</div>
+      <h3>Bridal Styling</h3>
+      <p>Make-up artistry and hair styling for your most important day. Book your bridal consultation today.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💨</div>
+      <h3>Blow-Dry Bar</h3>
+      <p>Professional blow-out and finishing services. Leave looking polished every time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="section-label">Client Love</div>
+  <h2 class="section-title">What Our Guests Say</h2>
+  <div class="reviews-grid">
+    <div class="review-card highlight-review">
+      <div class="review-header">
+        <div class="avatar">T</div>
+        <div>
+          <div class="reviewer-name">Timothy Pow</div>
+          <div class="review-stars">★★★★★ · 2 years ago</div>
+        </div>
+      </div>
+      <p class="review-text">"I have seen Holly for my eyebrows for 17 years. No one on planet earth has ever touched my eyebrows besides Holly. And it will forever stay that way."</p>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="avatar">S</div>
+        <div>
+          <div class="reviewer-name">Salena Hannosh</div>
+          <div class="review-stars">★★★★★ · 3 months ago</div>
+        </div>
+      </div>
+      <p class="review-text">"Holly is amazing and wonderful. She is so caring. She always has time to take me. I will never go by anyone else."</p>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="avatar">N</div>
+        <div>
+          <div class="reviewer-name">Nadia Stefan</div>
+          <div class="review-stars">★★★★★ · 2 years ago</div>
+        </div>
+      </div>
+      <p class="review-text">"Truly the best salon ever. Very professional and clean. I've been a client for the last 8 years and wouldn't go anywhere else. All the stylists make you feel like family."</p>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="avatar">C</div>
+        <div>
+          <div class="reviewer-name">Candice Enochs</div>
+          <div class="review-stars">★★★★★ · 1 year ago</div>
+        </div>
+      </div>
+      <p class="review-text">"I can't even remember when I first met Holly — it's been over a decade! She knows exactly how I like my hair done without me saying a word."</p>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="avatar">M</div>
+        <div>
+          <div class="reviewer-name">Megan Levy</div>
+          <div class="review-stars">★★★★★ · 1 year ago</div>
+        </div>
+      </div>
+      <p class="review-text">"Holly is amazing! She always does a fantastic job on my eyebrows. Her blow-dry and haircut skills are top-notch — she listens and delivers flawless results every time."</p>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="avatar">A</div>
+        <div>
+          <div class="reviewer-name">A. Olivares</div>
+          <div class="review-stars">★★★★★ · 4 years ago</div>
+        </div>
+      </div>
+      <p class="review-text">"Holly does an excellent job doing highlights and taking care of my hair. I am a customer for 3 years and 100% satisfied with the service."</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div>
+    <div class="section-label">About the Salon</div>
+    <h2 class="section-title">A Neighborhood Salon with a Big Heart</h2>
+    <div class="about-text">
+      <p>Holly's Beauty Salon Hair and Spa has been a cornerstone of Troy, Michigan's beauty scene for years. Holly and her team are known not just for their skill, but for the warmth and care they bring to every appointment.</p>
+      <p>Whether you're a first-time visitor or a client of 17+ years, you'll always be greeted with a smile and leave looking your best.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box"><span class="stat-num">10+</span><span class="stat-label">Years in business</span></div>
+      <div class="stat-box"><span class="stat-num">165+</span><span class="stat-label">Google reviews</span></div>
+      <div class="stat-box"><span class="stat-num">4.2★</span><span class="stat-label">Average rating</span></div>
+      <div class="stat-box"><span class="stat-num">7.6K</span><span class="stat-label">Instagram followers</span></div>
+    </div>
+  </div>
+  <div style="background:var(--rose-light);border-radius:24px;padding:2.5rem;text-align:center">
+    <div style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--rose-dark);margin-bottom:1rem;font-style:italic">"She always makes sure I'm happy before I leave her chair."</div>
+    <div style="font-size:0.85rem;color:var(--muted);margin-bottom:2rem">— Nour Mrugi, 2-year client</div>
+    <a href="tel:2482509181" class="btn-primary" style="font-size:1rem;padding:1rem 2.5rem">Call (248) 250-9181</a>
+    <div style="font-size:0.8rem;color:var(--muted);margin-top:1rem">Mon–Sat · 9:00 AM – 7:00 PM</div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">Holly's Beauty</div>
+    <div class="footer-tagline">Troy, Michigan's trusted salon since day one.</div>
+    <div class="footer-contact">
+      <a href="tel:2482509181">(248) 250-9181</a>
+      <a href="https://www.instagram.com/hollysbeautysalon/" target="_blank">@hollysbeautysalon on Instagram</a>
+      <a href="https://maps.google.com/?q=42897+Dequindre+Rd+Troy+MI+48085" target="_blank">42897 Dequindre Rd, Troy, MI 48085</a>
+    </div>
+  </div>
+  <div>
+    <h4>Services</h4>
+    <p style="font-size:0.875rem;line-height:2">Haircuts & Styling<br>Color & Highlights<br>Eyebrow Threading<br>Waxing<br>Bridal Styling<br>Blow-Dry Bar</p>
+  </div>
+  <div>
+    <h4>Hours</h4>
+    <div class="footer-hours">
+      <p>Monday – Saturday</p>
+      <p>9:00 AM – 7:00 PM</p>
+    </div>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 Holly's Beauty Salon Hair and Spa</span>
+  <span>Troy, MI 48085</span>
+</div>
+
+</body>
+</html>
